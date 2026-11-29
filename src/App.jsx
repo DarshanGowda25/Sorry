@@ -418,7 +418,7 @@ function App() {
                 </div>
 
                 <p className="angry-card-text">
-                  Whatever may be V but U are 10/10 😁
+                  Whatever may be V, U are 10/10 .
                 </p>
 
                 <div className="button-group">
