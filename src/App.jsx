@@ -44,6 +44,28 @@ const CONFETTI_HEARTS = Array.from({ length: 24 }, (_, idx) => ({
   emoji: ['❤️', '💖', '💕', '🥰', '✨', '🌸'][idx % 6],
 }))
 
+function GifImage({ src, alt, className }) {
+  const [loaded, setLoaded] = useState(false)
+
+  return (
+    <>
+      {!loaded && (
+        <div className="gif-loader" role="status" aria-label="Loading image">
+          <span className="gif-spinner" aria-hidden="true" />
+          <span className="gif-loader-text">Loading...</span>
+        </div>
+      )}
+      <img
+        src={src}
+        alt={alt}
+        className={`${className} ${loaded ? 'is-loaded' : 'is-loading'}`}
+        onLoad={() => setLoaded(true)}
+        onError={() => setLoaded(true)}
+      />
+    </>
+  )
+}
+
 function App() {
   const [forgiven, setForgiven] = useState(false)
   const [showAngryCard, setShowAngryCard] = useState(false)
@@ -162,7 +184,8 @@ function App() {
         </div>
 
         <div className="gif-container">
-          <img
+          <GifImage
+            key={forgiven ? dudu4Img : sorryBearImg}
             src={forgiven ? dudu4Img : sorryBearImg}
             alt={
               forgiven
@@ -248,8 +271,8 @@ function App() {
             </div>
 
             <div className="gif-container angry-gif-container">
-              <img
-                key={angryIndex}
+              <GifImage
+                key={currentSlide.gif}
                 src={currentSlide.gif}
                 alt={currentSlide.alt}
                 className="sorry-gif"
@@ -294,7 +317,8 @@ function App() {
             <div className="badge">😌</div>
 
             <div className="gif-container angry-gif-container">
-              <img
+              <GifImage
+                key={dudu5Img}
                 src={dudu5Img}
                 alt="Dudu wearing glasses"
                 className="sorry-gif"
@@ -385,7 +409,8 @@ function App() {
                 <div className="badge">😁 Answer</div>
 
                 <div className="gif-container angry-gif-container">
-                  <img
+                  <GifImage
+                    key={dudu6Img}
                     src={dudu6Img}
                     alt="Dudu smiling"
                     className="sorry-gif"
