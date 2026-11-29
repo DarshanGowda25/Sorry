@@ -50,6 +50,7 @@ function App() {
   const [showFragileCard, setShowFragileCard] = useState(false)
   const [showPuzzleCard, setShowPuzzleCard] = useState(false)
   const [showAnswer, setShowAnswer] = useState(false)
+  const [showTryOncePopup, setShowTryOncePopup] = useState(false)
   const [puzzleInput, setPuzzleInput] = useState('')
   const [angryIndex, setAngryIndex] = useState(0)
 
@@ -85,13 +86,23 @@ function App() {
     setShowFragileCard(false)
     setPuzzleInput('')
     setShowAnswer(false)
+    setShowTryOncePopup(false)
     setShowPuzzleCard(true)
   }
 
   const handleClosePuzzleCard = () => {
     setShowPuzzleCard(false)
     setShowAnswer(false)
+    setShowTryOncePopup(false)
     setPuzzleInput('')
+  }
+
+  const handleDisplayAnswer = () => {
+    if (puzzleInput.trim() === '') {
+      setShowTryOncePopup(true)
+      return
+    }
+    setShowAnswer(true)
   }
 
   const handleReset = () => {
@@ -100,6 +111,7 @@ function App() {
     setShowFragileCard(false)
     setShowPuzzleCard(false)
     setShowAnswer(false)
+    setShowTryOncePopup(false)
     setPuzzleInput('')
     setAngryIndex(0)
   }
@@ -164,7 +176,7 @@ function App() {
         {!forgiven ? (
           <>
             <p className="sorry-message">
-              Hey kapi really sorry i thought you muted me
+              oi🥺 really sorry i thought you muted me
             </p>
             <p className="sub-plea">Saw phone morning with sleepy eyes. My brain did not think properly🥺</p>
 
@@ -344,7 +356,7 @@ function App() {
                   <button
                     type="button"
                     className="btn btn-close-card"
-                    onClick={() => setShowAnswer(true)}
+                    onClick={handleDisplayAnswer}
                   >
                     Display answer
                   </button>
@@ -385,6 +397,29 @@ function App() {
                 </div>
               </>
             )}
+          </div>
+        </div>
+      )}
+
+      {showTryOncePopup && (
+        <div
+          className="modal-backdrop try-once-backdrop"
+          role="alertdialog"
+          aria-modal="true"
+          aria-label="Try once chinna"
+        >
+          <div className="try-once-popup">
+            <div className="try-once-emoji" aria-hidden="true">
+              🥺💖
+            </div>
+            <p className="try-once-text">try once chinna</p>
+            <button
+              type="button"
+              className="btn btn-close-card"
+              onClick={() => setShowTryOncePopup(false)}
+            >
+              Okay 💕
+            </button>
           </div>
         </div>
       )}

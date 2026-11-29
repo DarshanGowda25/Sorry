@@ -406,6 +406,41 @@
   animation: fadeIn 0.2s ease;
 }
 
+.try-once-backdrop {
+  z-index: 30;
+}
+
+.try-once-popup {
+  width: 100%;
+  max-width: 320px;
+  background: linear-gradient(180deg, #ffffff 0%, #fff5f8 100%);
+  border: 2px solid #f9a8d4;
+  border-radius: 28px;
+  padding: 28px 24px 24px;
+  box-shadow:
+    0 24px 55px rgba(236, 72, 153, 0.28),
+    0 8px 20px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  animation: popIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.try-once-emoji {
+  font-size: 2.2rem;
+  margin-bottom: 8px;
+  animation: gentleBob 2s ease-in-out infinite;
+}
+
+.try-once-text {
+  font-family: 'Quicksand', sans-serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #db2777;
+  margin-bottom: 18px;
+}
+
 @media (max-width: 420px) {
   .sorry-card {
     padding: 28px 20px 26px;
