@@ -377,7 +377,7 @@ function App() {
                 <input
                   type="text"
                   className="puzzle-input"
-                  placeholder="Enter value of X..."
+                  placeholder="Enter value of U..."
                   value={puzzleInput}
                   onChange={(e) => setPuzzleInput(e.target.value)}
                 />
