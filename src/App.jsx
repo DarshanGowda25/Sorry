@@ -216,15 +216,20 @@ function App() {
                 Replay ↻
               </button>
 
-              <button
-                type="button"
-                className="btn btn-glasses"
-                onClick={handleOpenFragileCard}
-                aria-label="Cool glasses"
-                title="Click me!"
-              >
-                😎
-              </button>
+              <span className="glasses-btn-wrap">
+                <span className="click-me-tag" aria-hidden="true">
+                  Click me! ✨
+                </span>
+                <button
+                  type="button"
+                  className="btn btn-glasses"
+                  onClick={handleOpenFragileCard}
+                  aria-label="Cool glasses"
+                  title="Click me!"
+                >
+                  😎
+                </button>
+              </span>
             </div>
           </>
         )}
@@ -309,15 +314,20 @@ function App() {
                 Close
               </button>
 
-              <button
-                type="button"
-                className="btn btn-glasses"
-                onClick={handleOpenPuzzleCard}
-                aria-label="Solve riddle"
-                title="One more!"
-              >
-                😎
-              </button>
+              <span className="glasses-btn-wrap">
+                <span className="click-me-tag" aria-hidden="true">
+                  Click me! ✨
+                </span>
+                <button
+                  type="button"
+                  className="btn btn-glasses"
+                  onClick={handleOpenPuzzleCard}
+                  aria-label="Solve riddle"
+                  title="One more!"
+                >
+                  😎
+                </button>
+              </span>
             </div>
           </div>
         </div>
